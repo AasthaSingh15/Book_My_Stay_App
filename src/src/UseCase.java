@@ -1,3 +1,6 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class UseCase {
     public static void main(String[] args) {
         System.out.println("Welcome to the Hotel Booking Management System");
@@ -50,10 +53,58 @@ class UseCase2RoomInitialization {
         System.out.println("Single Room Details:");
         single.displayRoomDetails();
 
+        System.out.println();
+
         System.out.println("Double Room Details:");
         dbl.displayRoomDetails();
 
+        System.out.println();
+
         System.out.println("Suite Room Details:");
         suite.displayRoomDetails();
+    }
+}
+
+class RoomInventory {
+
+    private Map<String, Integer> roomAvailability;
+
+    public RoomInventory() {
+        roomAvailability = new HashMap<>();
+        initializeInventory();
+    }
+
+    private void initializeInventory() {
+        roomAvailability.put("SingleRoom", 10);
+        roomAvailability.put("DoubleRoom", 8);
+        roomAvailability.put("SuiteRoom", 5);
+    }
+
+    public Map<String, Integer> getRoomAvailability() {
+        return roomAvailability;
+    }
+
+    public void updateAvailability(String roomType, int count) {
+        roomAvailability.put(roomType, count);
+    }
+}
+
+class UseCase3InventorySetup {
+
+    public static void main(String[] args) {
+
+        RoomInventory inventory = new RoomInventory();
+
+        System.out.println("Initial Room Availability:");
+        for (Map.Entry<String, Integer> entry : inventory.getRoomAvailability().entrySet()) {
+            System.out.println(entry.getKey() + " : " + entry.getValue());
+        }
+
+        inventory.updateAvailability("SingleRoom", 7);
+
+        System.out.println("\nUpdated Room Availability:");
+        for (Map.Entry<String, Integer> entry : inventory.getRoomAvailability().entrySet()) {
+            System.out.println(entry.getKey() + " : " + entry.getValue());
+        }
     }
 }
